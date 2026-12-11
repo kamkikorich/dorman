@@ -112,7 +112,7 @@ Fail/arahan yang dijangka disentuh: `package.json`, `index.html`, `src/**`, `pub
 - [x] Langkah 5 — selesai. Bukti: pemilih tarikh kalendar digunakan untuk tarikh mula/tamat/pengesahan; semua input teks dinormalisasi kepada huruf besar; schema menerima borang kosong; Nombor Kod Majikan menyokong format alfanumerik seperti `F9402000001A`; tandatangan canvas dipangkas dan dipaparkan pada kedua-dua borang.
 - [x] Langkah 6 — selesai. Bukti: draf localStorage kekal selepas reload; muat turun JSON berjaya; muat naik JSON memulihkan data dan menukar huruf kecil kepada huruf besar; output cetak gabungan disahkan 2 halaman A4 (594.96×841.92 pt) manakala pengecualian SIP 3 disahkan 1 halaman A4.
 - [x] Langkah 7 — selesai. Bukti akhir sebelum push: `npx tsc --noEmit -p tsconfig.json` lulus, `npm test -- --run` lulus 16/16, `npm run build` lulus, viewport 390 px tiada horizontal overflow, dan tiada ralat browser console semasa QA.
-- [ ] Langkah 8 — sedang dilaksanakan. Bukti akan dikemas kini selepas commit/push/deployment GitHub selesai.
+- [x] Langkah 8 — selesai. Bukti: commit pertama `e6c718d` berjaya dihantar ke `https://github.com/kamkikorich/dorman`; GitHub Pages diaktifkan melalui workflow dan deployment pertama berjaya pada `https://kamkikorich.github.io/dorman/` dengan aset utama HTTP 200 serta landing page React berjaya dirender.
 
 ### Nota ketepatan grid yang ditemui semasa QA
 
