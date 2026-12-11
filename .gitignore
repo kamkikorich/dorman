@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+# PDF rasmi sumber kekal sebagai rujukan lokal sahaja dan tidak diterbitkan dalam repo.
+*.pdf
