@@ -354,9 +354,13 @@ export default function Borang1AForm({
   });
 
   const cessationType = useWatch({ control, name: 'cessation.type' });
+  const signatureConsent = useWatch({ control, name: 'confirmation.signatureConsent' });
   const signatureImage = useWatch({ control, name: 'confirmation.signature' });
   const [signatureModalOpen, setSignatureModalOpen] = useState(false);
   const draftFileInputRef = useRef<HTMLInputElement>(null);
+  const openSignatureModal = () => {
+    if (signatureConsent) setSignatureModalOpen(true);
+  };
 
   const uppercaseRegister = (name: Path<Borang1AFormValues>) => {
     const registration = register(name);
@@ -429,7 +433,13 @@ export default function Borang1AForm({
           <button type="button" className="secondary-button" onClick={onNavigateHome}>
             Laman Utama
           </button>
-          <button type="button" className="secondary-button" onClick={() => setSignatureModalOpen(true)}>
+          <button
+            type="button"
+            className="secondary-button"
+            disabled={!signatureConsent}
+            title={signatureConsent ? undefined : 'Tandakan kebenaran tandatangan digital terlebih dahulu.'}
+            onClick={openSignatureModal}
+          >
             Tandatangan Digital
           </button>
           <button type="button" className="secondary-button" onClick={onSaveDraft}>
@@ -463,6 +473,24 @@ export default function Borang1AForm({
         <p className="form-note no-print">
           Semua medan tidak diwajibkan. Isian Borang 1A akan dimasukkan secara serentak ke dalam Borang SIP 3.
         </p>
+        <div className="signature-consent no-print">
+          <label htmlFor="signature-consent">
+            <input
+              id="signature-consent"
+              type="checkbox"
+              {...register('confirmation.signatureConsent')}
+            />
+            <span>
+              <strong>Saya memberi kebenaran untuk membuat tandatangan digital.</strong>{' '}
+              Tandatangan yang disimpan akan digunakan pada Borang 1A dan Borang SIP 3.
+            </span>
+          </label>
+          {!signatureConsent ? (
+            <p className="signature-consent-hint">
+              Tandakan kotak ini sebelum membuka atau menyimpan tandatangan digital.
+            </p>
+          ) : null}
+        </div>
         {isSubmitted && errorEntries.length > 0 ? <ErrorSummary errors={errorEntries} /> : null}
 
         <div
@@ -756,7 +784,9 @@ export default function Borang1AForm({
               id="signature"
               className="signature-capture-target"
               aria-label="Buka tandatangan digital"
-              onClick={() => setSignatureModalOpen(true)}
+              disabled={!signatureConsent}
+              title={signatureConsent ? undefined : 'Tandakan kebenaran tandatangan digital terlebih dahulu.'}
+              onClick={openSignatureModal}
             >
               {signatureImage ? <img src={signatureImage} alt="Tandatangan digital" /> : null}
             </button>
@@ -817,7 +847,10 @@ export default function Borang1AForm({
       {signatureModalOpen ? (
         <SignaturePadModal
           initialImage={signatureImage || ''}
-          onSave={(value) => setValue('confirmation.signature', value, { shouldDirty: true })}
+          onSave={(value) => {
+            if (!signatureConsent) return;
+            setValue('confirmation.signature', value, { shouldDirty: true });
+          }}
           onClose={() => setSignatureModalOpen(false)}
         />
       ) : null}

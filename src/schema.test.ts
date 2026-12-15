@@ -23,6 +23,7 @@ function validForm(): Borang1AFormValues {
       permanentDate: '',
     },
     confirmation: {
+      signatureConsent: true,
       signature: '',
       name: 'AHMAD BIN ALI',
       date: '2026-02-11',
@@ -62,6 +63,13 @@ describe('borang1ASchema', () => {
     expect(borang1ASchema.safeParse(data).success).toBe(true);
   });
 
+
+  it('defaults signature consent to false and preserves it in drafts', () => {
+    expect(normalizeCessationDraft({}).confirmation.signatureConsent).toBe(false);
+    expect(
+      normalizeCessationDraft({ confirmation: { signatureConsent: true } }).confirmation.signatureConsent,
+    ).toBe(true);
+  });
 
   it('normalizes imported draft text to uppercase without altering signature data', () => {
     const signature = 'data:image/png;base64,aBcDeF';

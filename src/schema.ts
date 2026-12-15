@@ -63,6 +63,7 @@ export const borang1ASchema = z.object({
     permanentDate: optionalIsoDate('Tarikh tamat perusahaan'),
   }),
   confirmation: z.object({
+    signatureConsent: z.boolean(),
     signature: z.string(),
     name: z.string().max(160, 'Nama pengesah terlalu panjang'),
     date: optionalIsoDate('Tarikh pengesahan'),
@@ -105,6 +106,7 @@ export const borang1ADefaultValues: Borang1AFormValues = {
     permanentDate: '',
   },
   confirmation: {
+    signatureConsent: false,
     signature: '',
     name: '',
     date: '',

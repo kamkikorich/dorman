@@ -12,7 +12,7 @@ export default function LandingPage({
       <section className="landing-hero">
         <div className="landing-hero-content">
           <div className="landing-brand-row">
-            <img src="perkeso-logo.png" alt="Logo PERKESO" />
+            <img src="portal-logo.svg" alt="Logo Portal Borang Pemberhentian Majikan" />
             <div>
               <span>PERKESO KENINGAU</span>
               <strong>Portal Borang Pemberhentian Majikan</strong>
